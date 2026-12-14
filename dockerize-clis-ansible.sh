@@ -20,6 +20,12 @@ if [ "$DOCKERIZE_ANSIBLE" = true ]; then
             echo " --volume $SSH_AUTH_SOCK:/ssh-agent "
             echo " --env SSH_AUTH_SOCK=/ssh-agent "
         else
+            if [ -f "${HOME}/.ssh/id_ecdsa" ]; then
+                echo " --volume $(dockerize_bind_path ${HOME}/.ssh/id_ecdsa):/root/.ssh/id_ecdsa "
+            fi
+            if [ -f "${HOME}/.ssh/id_ed25519" ]; then
+                echo " --volume $(dockerize_bind_path ${HOME}/.ssh/id_ecdsa):/root/.ssh/id_ed25519 "
+            fi
             if [ -f "${HOME}/.ssh/id_rsa" ]; then
                 echo " --volume $(dockerize_bind_path ${HOME}/.ssh/id_rsa):/root/.ssh/id_rsa "
             fi
